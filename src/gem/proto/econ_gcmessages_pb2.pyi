@@ -30,6 +30,7 @@ class EGCItemMsg(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     k_EMsgGCGiftedItems: _ClassVar[EGCItemMsg]
     k_EMsgGCUnwrapGiftRequest: _ClassVar[EGCItemMsg]
     k_EMsgGCUnwrapGiftResponse: _ClassVar[EGCItemMsg]
+    k_EMsgGCDeleteItem: _ClassVar[EGCItemMsg]
     k_EMsgGCSortItems: _ClassVar[EGCItemMsg]
     k_EMsgGCBackpackSortFinished: _ClassVar[EGCItemMsg]
     k_EMsgGCAdjustItemEquippedState: _ClassVar[EGCItemMsg]
@@ -91,7 +92,6 @@ class EGCItemMsg(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     k_EMsgGCToGCRefreshSOCache: _ClassVar[EGCItemMsg]
     k_EMsgGCToGCGrantAccountRolledItems: _ClassVar[EGCItemMsg]
     k_EMsgGCToGCGrantSelfMadeItemToAccount: _ClassVar[EGCItemMsg]
-    k_EMsgGCToGCUnlockCrate: _ClassVar[EGCItemMsg]
     k_EMsgGCStatueCraft: _ClassVar[EGCItemMsg]
     k_EMsgGCRedeemCode: _ClassVar[EGCItemMsg]
     k_EMsgGCRedeemCodeResponse: _ClassVar[EGCItemMsg]
@@ -193,6 +193,7 @@ k_EMsgGCUseItemResponse: EGCItemMsg
 k_EMsgGCGiftedItems: EGCItemMsg
 k_EMsgGCUnwrapGiftRequest: EGCItemMsg
 k_EMsgGCUnwrapGiftResponse: EGCItemMsg
+k_EMsgGCDeleteItem: EGCItemMsg
 k_EMsgGCSortItems: EGCItemMsg
 k_EMsgGCBackpackSortFinished: EGCItemMsg
 k_EMsgGCAdjustItemEquippedState: EGCItemMsg
@@ -254,7 +255,6 @@ k_EMsgSQLAddDropRateBonus: EGCItemMsg
 k_EMsgGCToGCRefreshSOCache: EGCItemMsg
 k_EMsgGCToGCGrantAccountRolledItems: EGCItemMsg
 k_EMsgGCToGCGrantSelfMadeItemToAccount: EGCItemMsg
-k_EMsgGCToGCUnlockCrate: EGCItemMsg
 k_EMsgGCStatueCraft: EGCItemMsg
 k_EMsgGCRedeemCode: EGCItemMsg
 k_EMsgGCRedeemCodeResponse: EGCItemMsg
@@ -654,16 +654,6 @@ class CMsgGCToGCGrantSelfMadeItemToAccount(_message.Message):
     accountid: int
     def __init__(self, item_def_index: _Optional[int] = ..., accountid: _Optional[int] = ...) -> None: ...
 
-class CMsgGCToGCUnlockCrate(_message.Message):
-    __slots__ = ("account_id", "crate_item_id", "key_item_id")
-    ACCOUNT_ID_FIELD_NUMBER: _ClassVar[int]
-    CRATE_ITEM_ID_FIELD_NUMBER: _ClassVar[int]
-    KEY_ITEM_ID_FIELD_NUMBER: _ClassVar[int]
-    account_id: int
-    crate_item_id: int
-    key_item_id: int
-    def __init__(self, account_id: _Optional[int] = ..., crate_item_id: _Optional[int] = ..., key_item_id: _Optional[int] = ...) -> None: ...
-
 class CMsgUseItem(_message.Message):
     __slots__ = ("item_id", "target_steam_id", "gift__potential_targets", "duel__class_lock", "initiator_steam_id", "itempack__ack_immediately")
     ITEM_ID_FIELD_NUMBER: _ClassVar[int]
@@ -693,6 +683,24 @@ class CMsgUseMultipleItems(_message.Message):
     ITEM_IDS_FIELD_NUMBER: _ClassVar[int]
     item_ids: _containers.RepeatedScalarFieldContainer[int]
     def __init__(self, item_ids: _Optional[_Iterable[int]] = ...) -> None: ...
+
+class CMsgGCUseItemResponse(_message.Message):
+    __slots__ = ("response", "defindex")
+    RESPONSE_FIELD_NUMBER: _ClassVar[int]
+    DEFINDEX_FIELD_NUMBER: _ClassVar[int]
+    response: _econ_shared_enums_pb2.EGCMsgUseItemResponse
+    defindex: int
+    def __init__(self, response: _Optional[_Union[_econ_shared_enums_pb2.EGCMsgUseItemResponse, str]] = ..., defindex: _Optional[int] = ...) -> None: ...
+
+class CMsgGCGiftedItems(_message.Message):
+    __slots__ = ("gifter_account_id", "was_random_person", "recipient_account_ids")
+    GIFTER_ACCOUNT_ID_FIELD_NUMBER: _ClassVar[int]
+    WAS_RANDOM_PERSON_FIELD_NUMBER: _ClassVar[int]
+    RECIPIENT_ACCOUNT_IDS_FIELD_NUMBER: _ClassVar[int]
+    gifter_account_id: int
+    was_random_person: bool
+    recipient_account_ids: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, gifter_account_id: _Optional[int] = ..., was_random_person: bool = ..., recipient_account_ids: _Optional[_Iterable[int]] = ...) -> None: ...
 
 class CGCStoreRechargeRedirect_LineItem(_message.Message):
     __slots__ = ("item_def_id", "quantity")
@@ -782,6 +790,7 @@ class CMsgDevNewItemRequestResponse(_message.Message):
         k_eNotAllowed: _ClassVar[CMsgDevNewItemRequestResponse.EResponse]
         k_eUnknownItemDef: _ClassVar[CMsgDevNewItemRequestResponse.EResponse]
         k_eItemDefNotAllowed: _ClassVar[CMsgDevNewItemRequestResponse.EResponse]
+        k_eItemDefExpired: _ClassVar[CMsgDevNewItemRequestResponse.EResponse]
     k_eInternalError: CMsgDevNewItemRequestResponse.EResponse
     k_eSuccess: CMsgDevNewItemRequestResponse.EResponse
     k_eTooBusy: CMsgDevNewItemRequestResponse.EResponse
@@ -790,6 +799,7 @@ class CMsgDevNewItemRequestResponse(_message.Message):
     k_eNotAllowed: CMsgDevNewItemRequestResponse.EResponse
     k_eUnknownItemDef: CMsgDevNewItemRequestResponse.EResponse
     k_eItemDefNotAllowed: CMsgDevNewItemRequestResponse.EResponse
+    k_eItemDefExpired: CMsgDevNewItemRequestResponse.EResponse
     RESULT_FIELD_NUMBER: _ClassVar[int]
     result: CMsgDevNewItemRequestResponse.EResponse
     def __init__(self, result: _Optional[_Union[CMsgDevNewItemRequestResponse.EResponse, str]] = ...) -> None: ...
