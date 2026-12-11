@@ -4,7 +4,7 @@
 
 - Module: `econ_gcmessages_pb2`
 - Imports: **5**
-- Messages: **143** (top-level: 121)
+- Messages: **144** (top-level: 122)
 - Enums: **16** (top-level: 2)
 
 ## Imports
@@ -474,20 +474,6 @@ Expand any message to inspect all fields.
 </details>
 
 <details>
-<summary><code>CMsgGCToGCUnlockCrate</code> — fields: 3; oneofs: 0; nested messages: 0; nested enums: 0</summary>
-
-- Parent: *(top-level)*
-- Oneofs: *(none)*
-
-| Tag | Field | Type | Label | Oneof | Notes |
-|---:|---|---|---|---|---|
-| 1 | `account_id` | `uint32` | `optional` |  |  |
-| 2 | `crate_item_id` | `uint64` | `optional` |  | boxed_type = "itemid_t" |
-| 3 | `key_item_id` | `uint64` | `optional` |  | boxed_type = "itemid_t" |
-
-</details>
-
-<details>
 <summary><code>CMsgUseItem</code> — fields: 6; oneofs: 0; nested messages: 0; nested enums: 0</summary>
 
 - Parent: *(top-level)*
@@ -526,6 +512,33 @@ Expand any message to inspect all fields.
 | Tag | Field | Type | Label | Oneof | Notes |
 |---:|---|---|---|---|---|
 | 1 | `item_ids` | `uint64` | `repeated` |  | boxed_type = "itemid_t" |
+
+</details>
+
+<details>
+<summary><code>CMsgGCUseItemResponse</code> — fields: 2; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `response` | `.EGCMsgUseItemResponse` | `optional` |  | default = k_EGCMsgUseItemResponse_ItemUsed |
+| 2 | `defindex` | `uint32` | `optional` |  | boxed_type = "item_definition_index_t" |
+
+</details>
+
+<details>
+<summary><code>CMsgGCGiftedItems</code> — fields: 3; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `gifter_account_id` | `uint32` | `optional` |  |  |
+| 2 | `was_random_person` | `bool` | `optional` |  |  |
+| 3 | `recipient_account_ids` | `uint32` | `repeated` |  |  |
 
 </details>
 
@@ -2001,6 +2014,7 @@ Expand any enum to inspect all values.
 | `k_EMsgGCGiftedItems` | 1027 |
 | `k_EMsgGCUnwrapGiftRequest` | 1037 |
 | `k_EMsgGCUnwrapGiftResponse` | 1038 |
+| `k_EMsgGCDeleteItem` | 1040 |
 | `k_EMsgGCSortItems` | 1041 |
 | `k_EMsgGCBackpackSortFinished` | 1058 |
 | `k_EMsgGCAdjustItemEquippedState` | 1059 |
@@ -2062,7 +2076,6 @@ Expand any enum to inspect all values.
 | `k_EMsgGCToGCRefreshSOCache` | 2549 |
 | `k_EMsgGCToGCGrantAccountRolledItems` | 2554 |
 | `k_EMsgGCToGCGrantSelfMadeItemToAccount` | 2555 |
-| `k_EMsgGCToGCUnlockCrate` | 2556 |
 | `k_EMsgGCStatueCraft` | 2561 |
 | `k_EMsgGCRedeemCode` | 2562 |
 | `k_EMsgGCRedeemCodeResponse` | 2563 |
@@ -2197,7 +2210,7 @@ Expand any enum to inspect all values.
 </details>
 
 <details>
-<summary><code>CMsgDevNewItemRequestResponse.EResponse</code> — values: 8</summary>
+<summary><code>CMsgDevNewItemRequestResponse.EResponse</code> — values: 9</summary>
 
 - Parent: `CMsgDevNewItemRequestResponse`
 
@@ -2211,6 +2224,7 @@ Expand any enum to inspect all values.
 | `k_eNotAllowed` | 5 |
 | `k_eUnknownItemDef` | 6 |
 | `k_eItemDefNotAllowed` | 7 |
+| `k_eItemDefExpired` | 8 |
 
 </details>
 
