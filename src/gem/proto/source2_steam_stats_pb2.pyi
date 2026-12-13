@@ -47,11 +47,14 @@ Source2PlayStats_SteamIDTrustBucketMin: ESource2PlayStatsFieldType
 Source2PlayStats_SteamID: ESource2PlayStatsFieldType
 
 class CMsgSource2SystemSpecs(_message.Message):
-    __slots__ = ("cpu_id", "cpu_brand", "cpu_model", "cpu_num_physical", "ram_physical_total_mb", "gpu_rendersystem_dll_name", "gpu_vendor_id", "gpu_driver_name", "gpu_driver_version_high", "gpu_driver_version_low", "gpu_dx_support_level", "gpu_texture_memory_size_mb", "backbuffer_width", "backbuffer_height")
+    __slots__ = ("cpu_id", "cpu_brand", "cpu_model", "cpu_num_physical", "cpu_num_logical", "cpu_num_performance", "cpu_num_efficiency", "ram_physical_total_mb", "gpu_rendersystem_dll_name", "gpu_vendor_id", "gpu_driver_name", "gpu_driver_version_high", "gpu_driver_version_low", "gpu_dx_support_level", "gpu_texture_memory_size_mb", "backbuffer_width", "backbuffer_height", "thread_pool_workers")
     CPU_ID_FIELD_NUMBER: _ClassVar[int]
     CPU_BRAND_FIELD_NUMBER: _ClassVar[int]
     CPU_MODEL_FIELD_NUMBER: _ClassVar[int]
     CPU_NUM_PHYSICAL_FIELD_NUMBER: _ClassVar[int]
+    CPU_NUM_LOGICAL_FIELD_NUMBER: _ClassVar[int]
+    CPU_NUM_PERFORMANCE_FIELD_NUMBER: _ClassVar[int]
+    CPU_NUM_EFFICIENCY_FIELD_NUMBER: _ClassVar[int]
     RAM_PHYSICAL_TOTAL_MB_FIELD_NUMBER: _ClassVar[int]
     GPU_RENDERSYSTEM_DLL_NAME_FIELD_NUMBER: _ClassVar[int]
     GPU_VENDOR_ID_FIELD_NUMBER: _ClassVar[int]
@@ -62,10 +65,14 @@ class CMsgSource2SystemSpecs(_message.Message):
     GPU_TEXTURE_MEMORY_SIZE_MB_FIELD_NUMBER: _ClassVar[int]
     BACKBUFFER_WIDTH_FIELD_NUMBER: _ClassVar[int]
     BACKBUFFER_HEIGHT_FIELD_NUMBER: _ClassVar[int]
+    THREAD_POOL_WORKERS_FIELD_NUMBER: _ClassVar[int]
     cpu_id: str
     cpu_brand: str
     cpu_model: int
     cpu_num_physical: int
+    cpu_num_logical: int
+    cpu_num_performance: int
+    cpu_num_efficiency: int
     ram_physical_total_mb: int
     gpu_rendersystem_dll_name: str
     gpu_vendor_id: int
@@ -76,7 +83,8 @@ class CMsgSource2SystemSpecs(_message.Message):
     gpu_texture_memory_size_mb: int
     backbuffer_width: int
     backbuffer_height: int
-    def __init__(self, cpu_id: _Optional[str] = ..., cpu_brand: _Optional[str] = ..., cpu_model: _Optional[int] = ..., cpu_num_physical: _Optional[int] = ..., ram_physical_total_mb: _Optional[int] = ..., gpu_rendersystem_dll_name: _Optional[str] = ..., gpu_vendor_id: _Optional[int] = ..., gpu_driver_name: _Optional[str] = ..., gpu_driver_version_high: _Optional[int] = ..., gpu_driver_version_low: _Optional[int] = ..., gpu_dx_support_level: _Optional[int] = ..., gpu_texture_memory_size_mb: _Optional[int] = ..., backbuffer_width: _Optional[int] = ..., backbuffer_height: _Optional[int] = ...) -> None: ...
+    thread_pool_workers: int
+    def __init__(self, cpu_id: _Optional[str] = ..., cpu_brand: _Optional[str] = ..., cpu_model: _Optional[int] = ..., cpu_num_physical: _Optional[int] = ..., cpu_num_logical: _Optional[int] = ..., cpu_num_performance: _Optional[int] = ..., cpu_num_efficiency: _Optional[int] = ..., ram_physical_total_mb: _Optional[int] = ..., gpu_rendersystem_dll_name: _Optional[str] = ..., gpu_vendor_id: _Optional[int] = ..., gpu_driver_name: _Optional[str] = ..., gpu_driver_version_high: _Optional[int] = ..., gpu_driver_version_low: _Optional[int] = ..., gpu_dx_support_level: _Optional[int] = ..., gpu_texture_memory_size_mb: _Optional[int] = ..., backbuffer_width: _Optional[int] = ..., backbuffer_height: _Optional[int] = ..., thread_pool_workers: _Optional[int] = ...) -> None: ...
 
 class CMsgSource2VProfLiteReportItem(_message.Message):
     __slots__ = ("name", "active_samples", "active_samples_1secmax", "usec_max", "usec_avg_active", "usec_p50_active", "usec_p99_active", "usec_avg_all", "usec_p50_all", "usec_p99_all", "usec_1secmax_avg_active", "usec_1secmax_p50_active", "usec_1secmax_p95_active", "usec_1secmax_p99_active", "usec_1secmax_avg_all", "usec_1secmax_p50_all", "usec_1secmax_p95_all", "usec_1secmax_p99_all")
@@ -261,21 +269,29 @@ class CMsgSource2NetworkFlowQuality(_message.Message):
     def __init__(self, duration: _Optional[int] = ..., bytes_total: _Optional[int] = ..., bytes_total_reliable: _Optional[int] = ..., bytes_total_voice: _Optional[int] = ..., bytes_sec_p95: _Optional[int] = ..., bytes_sec_p99: _Optional[int] = ..., enginemsgs_total: _Optional[int] = ..., enginemsgs_sec_p95: _Optional[int] = ..., enginemsgs_sec_p99: _Optional[int] = ..., netframes_total: _Optional[int] = ..., netframes_dropped: _Optional[int] = ..., netframes_outoforder: _Optional[int] = ..., netframes_size_exceeds_mtu: _Optional[int] = ..., netframes_size_p95: _Optional[int] = ..., netframes_size_p99: _Optional[int] = ..., netframes_size_uncompressed_p50: _Optional[int] = ..., netframes_size_uncompressed_p95: _Optional[int] = ..., netframes_size_uncompressed_p99: _Optional[int] = ..., netframes_size_uncompressed_max: _Optional[int] = ..., netframes_msgs_p50: _Optional[int] = ..., netframes_msgs_p95: _Optional[int] = ..., netframes_msgs_p99: _Optional[int] = ..., netframes_msgs_max: _Optional[int] = ..., ticks_total: _Optional[int] = ..., ticks_good: _Optional[int] = ..., ticks_good_almost_late: _Optional[int] = ..., ticks_fixed_dropped: _Optional[int] = ..., ticks_fixed_late: _Optional[int] = ..., ticks_bad_dropped: _Optional[int] = ..., ticks_bad_late: _Optional[int] = ..., ticks_bad_other: _Optional[int] = ..., tick_missrate_samples_total: _Optional[int] = ..., tick_missrate_samples_perfect: _Optional[int] = ..., tick_missrate_samples_perfectnet: _Optional[int] = ..., tick_missratenet_p75_x10: _Optional[int] = ..., tick_missratenet_p95_x10: _Optional[int] = ..., tick_missratenet_p99_x10: _Optional[int] = ..., recvmargin_p1: _Optional[int] = ..., recvmargin_p5: _Optional[int] = ..., recvmargin_p25: _Optional[int] = ..., recvmargin_p50: _Optional[int] = ..., recvmargin_p75: _Optional[int] = ..., recvmargin_p95: _Optional[int] = ..., netframe_jitter_p50: _Optional[int] = ..., netframe_jitter_p99: _Optional[int] = ..., interval_peakjitter_p50: _Optional[int] = ..., interval_peakjitter_p95: _Optional[int] = ..., packet_misdelivery_rate_p50_x4: _Optional[int] = ..., packet_misdelivery_rate_p95_x4: _Optional[int] = ..., net_ping_p5: _Optional[int] = ..., net_ping_p50: _Optional[int] = ..., net_ping_p95: _Optional[int] = ..., msgproc_usec_p50: _Optional[int] = ..., msgproc_usec_p95: _Optional[int] = ..., msgproc_usec_p99: _Optional[int] = ..., msgproc_usec_max: _Optional[int] = ..., msgproc_usec_avg_p50: _Optional[int] = ..., msgproc_usec_avg_p95: _Optional[int] = ..., msgproc_usec_avg_p99: _Optional[int] = ..., msgproc_usec_avg_max: _Optional[int] = ..., queuedmsgs_p50: _Optional[int] = ..., queuedmsgs_p95: _Optional[int] = ..., queuedmsgs_p99: _Optional[int] = ..., queuedmsgs_max: _Optional[int] = ...) -> None: ...
 
 class CMsgSource2FramePerfSample(_message.Message):
-    __slots__ = ("frame_time_ms", "gpu_time_ms", "tags")
+    __slots__ = ("frame_time_ms", "gpu_time_ms", "tags", "wait_for_rendering_ms", "wait_for_present_ms", "low_latency_sleep_ms")
     class Tag(_message.Message):
-        __slots__ = ("tag", "value_uint16")
+        __slots__ = ("tag", "value_uint16", "value_string")
         TAG_FIELD_NUMBER: _ClassVar[int]
         VALUE_UINT16_FIELD_NUMBER: _ClassVar[int]
+        VALUE_STRING_FIELD_NUMBER: _ClassVar[int]
         tag: str
         value_uint16: int
-        def __init__(self, tag: _Optional[str] = ..., value_uint16: _Optional[int] = ...) -> None: ...
+        value_string: str
+        def __init__(self, tag: _Optional[str] = ..., value_uint16: _Optional[int] = ..., value_string: _Optional[str] = ...) -> None: ...
     FRAME_TIME_MS_FIELD_NUMBER: _ClassVar[int]
     GPU_TIME_MS_FIELD_NUMBER: _ClassVar[int]
     TAGS_FIELD_NUMBER: _ClassVar[int]
+    WAIT_FOR_RENDERING_MS_FIELD_NUMBER: _ClassVar[int]
+    WAIT_FOR_PRESENT_MS_FIELD_NUMBER: _ClassVar[int]
+    LOW_LATENCY_SLEEP_MS_FIELD_NUMBER: _ClassVar[int]
     frame_time_ms: float
     gpu_time_ms: float
     tags: _containers.RepeatedCompositeFieldContainer[CMsgSource2FramePerfSample.Tag]
-    def __init__(self, frame_time_ms: _Optional[float] = ..., gpu_time_ms: _Optional[float] = ..., tags: _Optional[_Iterable[_Union[CMsgSource2FramePerfSample.Tag, _Mapping]]] = ...) -> None: ...
+    wait_for_rendering_ms: float
+    wait_for_present_ms: float
+    low_latency_sleep_ms: float
+    def __init__(self, frame_time_ms: _Optional[float] = ..., gpu_time_ms: _Optional[float] = ..., tags: _Optional[_Iterable[_Union[CMsgSource2FramePerfSample.Tag, _Mapping]]] = ..., wait_for_rendering_ms: _Optional[float] = ..., wait_for_present_ms: _Optional[float] = ..., low_latency_sleep_ms: _Optional[float] = ...) -> None: ...
 
 class CSource2Metrics_MatchPerfSummary_Notification(_message.Message):
     __slots__ = ("appid", "game_mode", "server_build_id", "server_popid", "server_profile", "clients", "map")
@@ -369,12 +385,14 @@ class CMsgSource2PlayStatsPackedRecordList(_message.Message):
     def __init__(self, record_name: _Optional[str] = ..., field_defs: _Optional[_Iterable[_Union[CMsgSource2PlayStatsPackedRecordList.FieldDef, _Mapping]]] = ..., record_count: _Optional[int] = ..., uint64_vals: _Optional[_Iterable[int]] = ..., uint32_vals: _Optional[_Iterable[int]] = ..., uint16_vals: _Optional[_Iterable[int]] = ..., uint8_vals: _Optional[_Iterable[int]] = ..., int64_vals: _Optional[_Iterable[int]] = ..., int32_vals: _Optional[_Iterable[int]] = ..., int16_vals: _Optional[_Iterable[int]] = ..., int8_vals: _Optional[_Iterable[int]] = ..., float64_vals: _Optional[_Iterable[float]] = ..., float32_vals: _Optional[_Iterable[float]] = ..., bool_vals: _Optional[_Iterable[bool]] = ..., string_vals: _Optional[_Iterable[str]] = ..., low_cardinality_string_vals: _Optional[_Iterable[str]] = ..., utcdatetime_vals: _Optional[_Iterable[int]] = ..., steamidtrustbucket_vals: _Optional[_Iterable[int]] = ..., trustbucket_vals: _Optional[_Iterable[_Union[CMsgSource2PlayStatsPackedRecordList.SteamIDList, _Mapping]]] = ..., steamid_vals: _Optional[_Iterable[int]] = ...) -> None: ...
 
 class CSource2Metrics_RecordPlayStats_Notification(_message.Message):
-    __slots__ = ("record_types", "appid")
+    __slots__ = ("record_types", "appid", "sender_name_internal_only")
     RECORD_TYPES_FIELD_NUMBER: _ClassVar[int]
     APPID_FIELD_NUMBER: _ClassVar[int]
+    SENDER_NAME_INTERNAL_ONLY_FIELD_NUMBER: _ClassVar[int]
     record_types: _containers.RepeatedCompositeFieldContainer[CMsgSource2PlayStatsPackedRecordList]
     appid: int
-    def __init__(self, record_types: _Optional[_Iterable[_Union[CMsgSource2PlayStatsPackedRecordList, _Mapping]]] = ..., appid: _Optional[int] = ...) -> None: ...
+    sender_name_internal_only: str
+    def __init__(self, record_types: _Optional[_Iterable[_Union[CMsgSource2PlayStatsPackedRecordList, _Mapping]]] = ..., appid: _Optional[int] = ..., sender_name_internal_only: _Optional[str] = ...) -> None: ...
 
 class CSource2Metrics_FetchMapData_Request(_message.Message):
     __slots__ = ("appid", "map_name", "game_type", "game_mode", "param", "time_span")

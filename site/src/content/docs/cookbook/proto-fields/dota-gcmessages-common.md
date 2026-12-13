@@ -4,7 +4,7 @@
 
 - Module: `dota_gcmessages_common_pb2`
 - Imports: **5**
-- Messages: **185** (top-level: 101)
+- Messages: **187** (top-level: 102)
 - Enums: **30** (top-level: 12)
 
 ## Imports
@@ -3145,6 +3145,31 @@ Expand any message to inspect all fields.
 
 </details>
 
+<details>
+<summary><code>CMsgDarkCarnivalRewards</code> — fields: 1; oneofs: 0; nested messages: 1; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `players` | `.CMsgDarkCarnivalRewards.Player` | `repeated` |  |  |
+
+</details>
+
+<details>
+<summary><code>CMsgDarkCarnivalRewards.Player</code> — fields: 2; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: `CMsgDarkCarnivalRewards`
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `player_slot` | `uint32` | `optional` |  | boxed_type = "GCPlayerSlot_t" |
+| 2 | `cogs_granted` | `uint32` | `optional` |  |  |
+
+</details>
+
 ## Enums
 
 Expand any enum to inspect all values.
@@ -3559,7 +3584,7 @@ Expand any enum to inspect all values.
 </details>
 
 <details>
-<summary><code>CMsgDOTAClaimEventActionResponse.ResultCode</code> — values: 15</summary>
+<summary><code>CMsgDOTAClaimEventActionResponse.ResultCode</code> — values: 14</summary>
 
 - Parent: `CMsgDOTAClaimEventActionResponse`
 
@@ -3579,7 +3604,6 @@ Expand any enum to inspect all values.
 | `Timeout` | 11 |
 | `RequiresPlusSubscription` | 12 |
 | `InvalidItem` | 13 |
-| `AsyncRewards` | 14 |
 
 </details>
 

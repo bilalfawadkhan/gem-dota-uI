@@ -4,8 +4,8 @@
 
 - Module: `dota_gcmessages_client_pb2`
 - Imports: **12**
-- Messages: **470** (top-level: 374)
-- Enums: **86** (top-level: 11)
+- Messages: **478** (top-level: 382)
+- Enums: **91** (top-level: 10)
 
 ## Imports
 
@@ -468,7 +468,7 @@ Expand any message to inspect all fields.
 </details>
 
 <details>
-<summary><code>CMsgDOTAMatchmakingStatsResponse</code> — fields: 3; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+<summary><code>CMsgDOTAMatchmakingStatsResponse</code> — fields: 5; oneofs: 0; nested messages: 0; nested enums: 0</summary>
 
 - Parent: *(top-level)*
 - Oneofs: *(none)*
@@ -478,6 +478,8 @@ Expand any message to inspect all fields.
 | 1 | `matchgroups_version` | `uint32` | `optional` |  |  |
 | 7 | `legacy_searching_players_by_group_source2` | `uint32` | `repeated` |  |  |
 | 8 | `match_groups` | `.CMsgMatchmakingMatchGroupInfo` | `repeated` |  |  |
+| 9 | `experimental_event_games_remaining` | `uint32` | `optional` |  |  |
+| 10 | `experimental_event_matchmaking_end_time` | `uint32` | `optional` |  |  |
 
 </details>
 
@@ -991,19 +993,6 @@ Expand any message to inspect all fields.
 | Tag | Field | Type | Label | Oneof | Notes |
 |---:|---|---|---|---|---|
 | 1 | `action_results` | `.CMsgDOTAClaimEventActionResponse` | `optional` |  |  |
-
-</details>
-
-<details>
-<summary><code>CMsgGCToClientClaimEventActionUsingItemCompleted</code> — fields: 2; oneofs: 0; nested messages: 0; nested enums: 0</summary>
-
-- Parent: *(top-level)*
-- Oneofs: *(none)*
-
-| Tag | Field | Type | Label | Oneof | Notes |
-|---:|---|---|---|---|---|
-| 1 | `item_id` | `uint64` | `optional` |  | boxed_type = "itemid_t" |
-| 2 | `action_results` | `.CMsgDOTAClaimEventActionResponse` | `optional` |  |  |
 
 </details>
 
@@ -4639,59 +4628,6 @@ Expand any message to inspect all fields.
 </details>
 
 <details>
-<summary><code>CMsgDevGrantEventAction</code> — fields: 3; oneofs: 0; nested messages: 0; nested enums: 0</summary>
-
-- Parent: *(top-level)*
-- Oneofs: *(none)*
-
-| Tag | Field | Type | Label | Oneof | Notes |
-|---:|---|---|---|---|---|
-| 1 | `event_id` | `.EEvent` | `optional` |  | default = EVENT_ID_NONE |
-| 2 | `action_id` | `uint32` | `optional` |  |  |
-| 3 | `action_score` | `uint32` | `optional` |  |  |
-
-</details>
-
-<details>
-<summary><code>CMsgDevGrantEventActionResponse</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 0</summary>
-
-- Parent: *(top-level)*
-- Oneofs: *(none)*
-
-| Tag | Field | Type | Label | Oneof | Notes |
-|---:|---|---|---|---|---|
-| 1 | `result` | `.EDevEventRequestResult` | `optional` |  | default = k_EDevEventRequestResult_Success |
-
-</details>
-
-<details>
-<summary><code>CMsgDevDeleteEventActions</code> — fields: 4; oneofs: 0; nested messages: 0; nested enums: 0</summary>
-
-- Parent: *(top-level)*
-- Oneofs: *(none)*
-
-| Tag | Field | Type | Label | Oneof | Notes |
-|---:|---|---|---|---|---|
-| 1 | `event_id` | `.EEvent` | `optional` |  | default = EVENT_ID_NONE |
-| 2 | `start_action_id` | `uint32` | `optional` |  |  |
-| 3 | `end_action_id` | `uint32` | `optional` |  |  |
-| 4 | `remove_audit` | `bool` | `optional` |  |  |
-
-</details>
-
-<details>
-<summary><code>CMsgDevDeleteEventActionsResponse</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 0</summary>
-
-- Parent: *(top-level)*
-- Oneofs: *(none)*
-
-| Tag | Field | Type | Label | Oneof | Notes |
-|---:|---|---|---|---|---|
-| 1 | `result` | `.EDevEventRequestResult` | `optional` |  | default = k_EDevEventRequestResult_Success |
-
-</details>
-
-<details>
 <summary><code>CMsgConsumeEventSupportGrantItem</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 0</summary>
 
 - Parent: *(top-level)*
@@ -5714,6 +5650,143 @@ Expand any message to inspect all fields.
 </details>
 
 <details>
+<summary><code>CMsgDarkCarnivalActivatedBlessings</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 2 | `blessing_ids` | `int32` | `repeated` |  | boxed_type = "BlessingID_t" |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalPurchaseBlessingLevel</code> — fields: 2; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `current_level` | `uint32` | `optional` |  |  |
+| 2 | `num_levels` | `uint32` | `optional` |  | default = 1 |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalPurchaseBlessingLevelResponse</code> — fields: 2; oneofs: 0; nested messages: 0; nested enums: 1</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `result` | `.CMsgClientToGCDarkCarnivalPurchaseBlessingLevelResponse.EResponse` | `optional` |  | default = k_eInternalError |
+| 2 | `blessing_level` | `uint32` | `optional` |  |  |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalSaveActivatedBlessings</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `blessings` | `.CMsgDarkCarnivalActivatedBlessings` | `optional` |  |  |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalSaveActivatedBlessingsResponse</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 1</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `result` | `.CMsgClientToGCDarkCarnivalSaveActivatedBlessingsResponse.EResponse` | `optional` |  | default = k_eInternalError |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalPurchaseHeroUnlock</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `hero_id` | `int32` | `optional` |  | boxed_type = "HeroID_t" |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalPurchaseHeroUnlockResponse</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 1</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `result` | `.CMsgClientToGCDarkCarnivalPurchaseHeroUnlockResponse.EResponse` | `optional` |  | default = k_eInternalError |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalGetPlayerStats</code> — fields: 0; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| - | *(none)* |  |  |  |  |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalGetPlayerStatsResponse</code> — fields: 4; oneofs: 0; nested messages: 0; nested enums: 1</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `result` | `.CMsgClientToGCDarkCarnivalGetPlayerStatsResponse.EResponse` | `optional` |  | default = k_eInternalError |
+| 2 | `stat_values` | `uint64` | `repeated` |  |  |
+| 3 | `collected_souvenir_ids` | `int32` | `repeated` |  |  |
+| 4 | `collected_antique_ids` | `int32` | `repeated` |  |  |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalDevResetPlayerStats</code> — fields: 0; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| - | *(none)* |  |  |  |  |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalDevResetPlayerStatsResponse</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 1</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `result` | `.CMsgClientToGCDarkCarnivalDevResetPlayerStatsResponse.EResponse` | `optional` |  | default = k_eInternalError |
+
+</details>
+
+<details>
 <summary><code>CMsgClientToGCGetStickerbookRequest</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 0</summary>
 
 - Parent: *(top-level)*
@@ -6477,6 +6550,30 @@ Expand any message to inspect all fields.
 
 </details>
 
+<details>
+<summary><code>CMsgClientToGCUpdatePartyEventGameLevel</code> — fields: 0; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| - | *(none)* |  |  |  |  |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCUpdatePartyEventGameLevelResponse</code> — fields: 1; oneofs: 0; nested messages: 0; nested enums: 1</summary>
+
+- Parent: *(top-level)*
+- Oneofs: *(none)*
+
+| Tag | Field | Type | Label | Oneof | Notes |
+|---:|---|---|---|---|---|
+| 1 | `result` | `.CMsgClientToGCUpdatePartyEventGameLevelResponse.EResultCode` | `optional` |  | default = k_eInternalError |
+
+</details>
+
 ## Enums
 
 Expand any enum to inspect all values.
@@ -6570,23 +6667,6 @@ Expand any enum to inspect all values.
 </details>
 
 <details>
-<summary><code>EDevEventRequestResult</code> — values: 7</summary>
-
-- Parent: *(top-level)*
-
-| Name | Number |
-|---|---:|
-| `k_EDevEventRequestResult_Success` | 0 |
-| `k_EDevEventRequestResult_NotAllowed` | 1 |
-| `k_EDevEventRequestResult_InvalidEvent` | 2 |
-| `k_EDevEventRequestResult_SqlFailure` | 3 |
-| `k_EDevEventRequestResult_Timeout` | 4 |
-| `k_EDevEventRequestResult_LockFailure` | 5 |
-| `k_EDevEventRequestResult_SDOLoadFailure` | 6 |
-
-</details>
-
-<details>
 <summary><code>ESupportEventRequestResult</code> — values: 14</summary>
 
 - Parent: *(top-level)*
@@ -6662,7 +6742,7 @@ Expand any enum to inspect all values.
 </details>
 
 <details>
-<summary><code>CMsgDOTAPopup.PopupID</code> — values: 63</summary>
+<summary><code>CMsgDOTAPopup.PopupID</code> — values: 64</summary>
 
 - Parent: `CMsgDOTAPopup`
 
@@ -6731,6 +6811,7 @@ Expand any enum to inspect all values.
 | `CREATE_LOBBY_FAILED_TOO_MUCH_PLAYTIME` | 77 |
 | `CUSTOM_GAME_TOO_FEW_GAMES` | 78 |
 | `COMM_SCORE_TOO_LOW` | 79 |
+| `NO_SERVERS_AVAILABLE` | 80 |
 
 </details>
 
@@ -7539,6 +7620,83 @@ Expand any enum to inspect all values.
 </details>
 
 <details>
+<summary><code>CMsgClientToGCDarkCarnivalPurchaseBlessingLevelResponse.EResponse</code> — values: 7</summary>
+
+- Parent: `CMsgClientToGCDarkCarnivalPurchaseBlessingLevelResponse`
+
+| Name | Number |
+|---|---:|
+| `k_eInternalError` | 0 |
+| `k_eSuccess` | 1 |
+| `k_eNotEnoughCurrency` | 2 |
+| `k_eMaxLevel` | 3 |
+| `k_eLevelMismatch` | 4 |
+| `k_eTimeout` | 5 |
+| `k_eNotAllowed` | 6 |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalSaveActivatedBlessingsResponse.EResponse</code> — values: 5</summary>
+
+- Parent: `CMsgClientToGCDarkCarnivalSaveActivatedBlessingsResponse`
+
+| Name | Number |
+|---|---:|
+| `k_eInternalError` | 0 |
+| `k_eSuccess` | 1 |
+| `k_eInvalidTree` | 3 |
+| `k_eTimeout` | 4 |
+| `k_eNotAllowed` | 5 |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalPurchaseHeroUnlockResponse.EResponse</code> — values: 7</summary>
+
+- Parent: `CMsgClientToGCDarkCarnivalPurchaseHeroUnlockResponse`
+
+| Name | Number |
+|---|---:|
+| `k_eInternalError` | 0 |
+| `k_eSuccess` | 1 |
+| `k_eNotEnoughCurrency` | 2 |
+| `k_eAlreadyUnlocked` | 3 |
+| `k_eInvalidHero` | 4 |
+| `k_eTimeout` | 5 |
+| `k_eNotAllowed` | 6 |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalGetPlayerStatsResponse.EResponse</code> — values: 4</summary>
+
+- Parent: `CMsgClientToGCDarkCarnivalGetPlayerStatsResponse`
+
+| Name | Number |
+|---|---:|
+| `k_eInternalError` | 0 |
+| `k_eSuccess` | 1 |
+| `k_eTimeout` | 2 |
+| `k_eNotAllowed` | 3 |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCDarkCarnivalDevResetPlayerStatsResponse.EResponse</code> — values: 4</summary>
+
+- Parent: `CMsgClientToGCDarkCarnivalDevResetPlayerStatsResponse`
+
+| Name | Number |
+|---|---:|
+| `k_eInternalError` | 0 |
+| `k_eSuccess` | 1 |
+| `k_eTimeout` | 2 |
+| `k_eNotAllowed` | 3 |
+
+</details>
+
+<details>
 <summary><code>CMsgClientToGCGetStickerbookResponse.EResponse</code> — values: 5</summary>
 
 - Parent: `CMsgClientToGCGetStickerbookResponse`
@@ -7854,5 +8012,18 @@ Expand any enum to inspect all values.
 | `UserIneligible` | 3 |
 | `ServerError` | 4 |
 | `Timeout` | 5 |
+
+</details>
+
+<details>
+<summary><code>CMsgClientToGCUpdatePartyEventGameLevelResponse.EResultCode</code> — values: 3</summary>
+
+- Parent: `CMsgClientToGCUpdatePartyEventGameLevelResponse`
+
+| Name | Number |
+|---|---:|
+| `k_eInternalError` | 0 |
+| `k_eSuccess` | 1 |
+| `k_eRateLimit` | 2 |
 
 </details>

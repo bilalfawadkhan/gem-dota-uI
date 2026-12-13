@@ -781,7 +781,7 @@ Expand any message to inspect all fields.
 </details>
 
 <details>
-<summary><code>CDOTAUserMsg_UnitEvent.Speech</code> — fields: 8; oneofs: 0; nested messages: 0; nested enums: 0</summary>
+<summary><code>CDOTAUserMsg_UnitEvent.Speech</code> — fields: 9; oneofs: 0; nested messages: 0; nested enums: 0</summary>
 
 - Parent: `CDOTAUserMsg_UnitEvent`
 - Oneofs: *(none)*
@@ -796,6 +796,7 @@ Expand any message to inspect all fields.
 | 7 | `flags` | `uint32` | `optional` |  |  |
 | 8 | `response_type` | `int32` | `optional` |  |  |
 | 9 | `speech_target_entity_index` | `int32` | `optional` |  |  |
+| 10 | `second_speech_target_entity_index` | `int32` | `optional` |  |  |
 
 </details>
 
@@ -3029,7 +3030,7 @@ Expand any enum to inspect all values.
 </details>
 
 <details>
-<summary><code>DOTA_CHAT_MESSAGE</code> — values: 118</summary>
+<summary><code>DOTA_CHAT_MESSAGE</code> — values: 119</summary>
 
 - Parent: *(top-level)*
 
@@ -3153,6 +3154,7 @@ Expand any enum to inspect all values.
 | `CHAT_MESSAGE_STONE_OF_RECALL_USED` | 124 |
 | `CHAT_MESSAGE_DEITY_BLESSING` | 125 |
 | `CHAT_MESSAGE_SMOKE_ACTIVATED` | 126 |
+| `CHAT_MESSAGE_HORN_OF_BATTLE_USED` | 128 |
 
 </details>
 

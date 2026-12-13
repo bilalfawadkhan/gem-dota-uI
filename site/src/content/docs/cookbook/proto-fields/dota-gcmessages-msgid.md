@@ -18,7 +18,7 @@ Expand any message to inspect all fields.
 Expand any enum to inspect all values.
 
 <details>
-<summary><code>EDOTAGCMsg</code> — values: 1020</summary>
+<summary><code>EDOTAGCMsg</code> — values: 1029</summary>
 
 - Parent: *(top-level)*
 
@@ -182,6 +182,7 @@ Expand any enum to inspect all values.
 | `k_EMsgGCToServerEvaluateToxicChat` | 7418 |
 | `k_EMsgServerToGCEvaluateToxicChat` | 7419 |
 | `k_EMsgServerToGCEvaluateToxicChatResponse` | 7420 |
+| `k_EMsgGCToGCUpdateMatchManagementStatsInternal` | 7421 |
 | `k_EMsgGCToGCProcessMatchLeaver` | 7426 |
 | `k_EMsgGCNotificationsRequest` | 7427 |
 | `k_EMsgGCNotificationsResponse` | 7428 |
@@ -415,8 +416,6 @@ Expand any enum to inspect all values.
 | `k_EMsgClientToGCHasPlayerVotedForMVPResponse` | 8112 |
 | `k_EMsgClientToGCVoteForMVP` | 8113 |
 | `k_EMsgClientToGCVoteForMVPResponse` | 8114 |
-| `k_EMsgGCToGCGetEventParticipation` | 8115 |
-| `k_EMsgGCToGCGetEventParticipationResponse` | 8116 |
 | `k_EMsgGCToClientAutomatedTournamentStateChange` | 8117 |
 | `k_EMsgClientToGCWeekendTourneyOpts` | 8118 |
 | `k_EMsgClientToGCWeekendTourneyOptsResponse` | 8119 |
@@ -580,12 +579,9 @@ Expand any enum to inspect all values.
 | `k_EMsgGCToGCGrantAutographResponse` | 8316 |
 | `k_EMsgSignOutConsumableUsage` | 8317 |
 | `k_EMsgLobbyEventGameDetails` | 8318 |
-| `k_EMsgDevGrantEventAction` | 8321 |
-| `k_EMsgDevGrantEventActionResponse` | 8322 |
 | `k_EMsgGCToGCReconcileEventOwnership` | 8325 |
 | `k_EMsgConsumeEventSupportGrantItem` | 8326 |
 | `k_EMsgConsumeEventSupportGrantItemResponse` | 8327 |
-| `k_EMsgGCToClientClaimEventActionUsingItemCompleted` | 8328 |
 | `k_EMsgGCToClientCavernCrawlMapUpdated` | 8329 |
 | `k_EMsgServerToGCRequestPlayerRecentAccomplishments` | 8330 |
 | `k_EMsgServerToGCRequestPlayerRecentAccomplishmentsResponse` | 8331 |
@@ -610,8 +606,6 @@ Expand any enum to inspect all values.
 | `k_EMsgClientToGCSubmitPlayerMatchSurveyResponse` | 8362 |
 | `k_EMsgSQLGCToGCGrantAllHeroProgressAccount` | 8363 |
 | `k_EMsgSQLGCToGCGrantAllHeroProgressVictory` | 8364 |
-| `k_EMsgDevDeleteEventActions` | 8365 |
-| `k_EMsgDevDeleteEventActionsResponse` | 8366 |
 | `k_EMsgGCToGCGetAllHeroCurrent` | 8635 |
 | `k_EMsgGCToGCGetAllHeroCurrentResponse` | 8636 |
 | `k_EMsgGCSubmitPlayerAvoidRequest` | 8637 |
@@ -708,8 +702,6 @@ Expand any enum to inspect all values.
 | `k_EMsgClientToGCApplyGauntletTicket` | 8739 |
 | `k_EMsgClientToGCUnderDraftRollBackBench` | 8740 |
 | `k_EMsgClientToGCUnderDraftRollBackBenchResponse` | 8741 |
-| `k_EMsgGCToGCGetEventActionScore` | 8742 |
-| `k_EMsgGCToGCGetEventActionScoreResponse` | 8743 |
 | `k_EMsgServerToGCGetGuildContracts` | 8744 |
 | `k_EMsgServerToGCGetGuildContractsResponse` | 8745 |
 | `k_EMsgLobbyEventGameData` | 8746 |
@@ -1044,5 +1036,22 @@ Expand any enum to inspect all values.
 | `k_EMsgClientToGCOverworldClaimFortunePermanentRewardResponse` | 9128 |
 | `k_EMsgClientToGCOverworldClaimFortuneTellerStoryNode` | 9129 |
 | `k_EMsgClientToGCOverworldClaimFortuneTellerStoryNodeResponse` | 9130 |
+| `k_EMsgClientToGCDarkCarnivalPurchaseBlessingLevel` | 9131 |
+| `k_EMsgClientToGCDarkCarnivalPurchaseBlessingLevelResponse` | 9132 |
+| `k_EMsgClientToGCDarkCarnivalSaveActivatedBlessings` | 9133 |
+| `k_EMsgClientToGCDarkCarnivalSaveActivatedBlessingsResponse` | 9134 |
+| `k_EMsgServerToGCGetDarkCarnivalActiveBlessings` | 9137 |
+| `k_EMsgServerToGCGetDarkCarnivalActiveBlessingsResponse` | 9138 |
+| `k_EMsgClientToGCDarkCarnivalPurchaseHeroUnlock` | 9139 |
+| `k_EMsgClientToGCDarkCarnivalPurchaseHeroUnlockResponse` | 9140 |
+| `k_EMsgServerToGCGetDarkCarnivalHeroUnlocks` | 9141 |
+| `k_EMsgServerToGCGetDarkCarnivalHeroUnlocksResponse` | 9142 |
+| `k_EMsgClientToGCDarkCarnivalGetPlayerStats` | 9143 |
+| `k_EMsgClientToGCDarkCarnivalGetPlayerStatsResponse` | 9144 |
+| `k_EMsgClientToGCDarkCarnivalDevResetPlayerStats` | 9147 |
+| `k_EMsgClientToGCDarkCarnivalDevResetPlayerStatsResponse` | 9148 |
+| `k_EMsgSignOutAbilityContributionDelta` | 9149 |
+| `k_EMsgClientToGCUpdatePartyEventGameLevel` | 9150 |
+| `k_EMsgClientToGCUpdatePartyEventGameLevelResponse` | 9151 |
 
 </details>

@@ -306,6 +306,7 @@ class DOTA_CHAT_MESSAGE(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     CHAT_MESSAGE_STONE_OF_RECALL_USED: _ClassVar[DOTA_CHAT_MESSAGE]
     CHAT_MESSAGE_DEITY_BLESSING: _ClassVar[DOTA_CHAT_MESSAGE]
     CHAT_MESSAGE_SMOKE_ACTIVATED: _ClassVar[DOTA_CHAT_MESSAGE]
+    CHAT_MESSAGE_HORN_OF_BATTLE_USED: _ClassVar[DOTA_CHAT_MESSAGE]
 
 class DOTA_NO_BATTLE_POINTS_REASONS(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -764,6 +765,7 @@ CHAT_MESSAGE_ROSHAN_ROAR: DOTA_CHAT_MESSAGE
 CHAT_MESSAGE_STONE_OF_RECALL_USED: DOTA_CHAT_MESSAGE
 CHAT_MESSAGE_DEITY_BLESSING: DOTA_CHAT_MESSAGE
 CHAT_MESSAGE_SMOKE_ACTIVATED: DOTA_CHAT_MESSAGE
+CHAT_MESSAGE_HORN_OF_BATTLE_USED: DOTA_CHAT_MESSAGE
 NO_BATTLE_POINTS_WRONG_LOBBY_TYPE: DOTA_NO_BATTLE_POINTS_REASONS
 NO_BATTLE_POINTS_PRACTICE_BOTS: DOTA_NO_BATTLE_POINTS_REASONS
 NO_BATTLE_POINTS_CHEATS_ENABLED: DOTA_NO_BATTLE_POINTS_REASONS
@@ -1472,7 +1474,7 @@ class CDOTAUserMsg_UnitEvent(_message.Message):
         range: float
         def __init__(self, start: _Optional[float] = ..., range: _Optional[float] = ...) -> None: ...
     class Speech(_message.Message):
-        __slots__ = ("speech_concept", "response", "recipient_type", "muteable", "predelay", "flags", "response_type", "speech_target_entity_index")
+        __slots__ = ("speech_concept", "response", "recipient_type", "muteable", "predelay", "flags", "response_type", "speech_target_entity_index", "second_speech_target_entity_index")
         SPEECH_CONCEPT_FIELD_NUMBER: _ClassVar[int]
         RESPONSE_FIELD_NUMBER: _ClassVar[int]
         RECIPIENT_TYPE_FIELD_NUMBER: _ClassVar[int]
@@ -1481,6 +1483,7 @@ class CDOTAUserMsg_UnitEvent(_message.Message):
         FLAGS_FIELD_NUMBER: _ClassVar[int]
         RESPONSE_TYPE_FIELD_NUMBER: _ClassVar[int]
         SPEECH_TARGET_ENTITY_INDEX_FIELD_NUMBER: _ClassVar[int]
+        SECOND_SPEECH_TARGET_ENTITY_INDEX_FIELD_NUMBER: _ClassVar[int]
         speech_concept: int
         response: str
         recipient_type: int
@@ -1489,7 +1492,8 @@ class CDOTAUserMsg_UnitEvent(_message.Message):
         flags: int
         response_type: int
         speech_target_entity_index: int
-        def __init__(self, speech_concept: _Optional[int] = ..., response: _Optional[str] = ..., recipient_type: _Optional[int] = ..., muteable: bool = ..., predelay: _Optional[_Union[CDOTAUserMsg_UnitEvent.Interval, _Mapping]] = ..., flags: _Optional[int] = ..., response_type: _Optional[int] = ..., speech_target_entity_index: _Optional[int] = ...) -> None: ...
+        second_speech_target_entity_index: int
+        def __init__(self, speech_concept: _Optional[int] = ..., response: _Optional[str] = ..., recipient_type: _Optional[int] = ..., muteable: bool = ..., predelay: _Optional[_Union[CDOTAUserMsg_UnitEvent.Interval, _Mapping]] = ..., flags: _Optional[int] = ..., response_type: _Optional[int] = ..., speech_target_entity_index: _Optional[int] = ..., second_speech_target_entity_index: _Optional[int] = ...) -> None: ...
     class SpeechMute(_message.Message):
         __slots__ = ("delay",)
         DELAY_FIELD_NUMBER: _ClassVar[int]
